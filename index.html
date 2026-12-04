@@ -1,0 +1,797 @@
+<!-- 判定：網頁＝B（課程活動展示頁）（理由：2026 年 12 月 4 日台北「姓名學加 AI」講座的課程活動成果展示，含簡報輪播、歌曲、Podcast 與短片） -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>姓名學 × AI｜2026 年 12 月 4 日台北講座成果展示</title>
+<meta name="description" content="大樹教練 × 陳龍老師：2026 年 12 月 4 日台北「姓名學加 AI」講座成果展示。東方識人之眼 × 現代科技之耳：10 頁簡報、2 首原創歌曲、2 集 Podcast、2 支短片。">
+<style>
+:root{
+  --paper:#faf5ea; --paper2:#f3ead7; --ink:#2b2620; --ink-soft:#4a4238;
+  --gold:#b08d3e; --gold-light:#d9bd7a; --gold-deep:#8a6d2b;
+  --vermilion:#a63a2a; --card:#fffdf7; --line:#e2d5b8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  font-size:22px; line-height:1.85;
+  word-break:keep-all; line-break:strict; overflow-wrap:break-word;
+}
+body>*{min-width:0}
+h1,h2,h3,h4{line-height:1.5; margin:0 0 .4em}
+p{margin:0 0 1em}
+img,video{max-width:100%; height:auto; display:block}
+a{color:var(--gold-deep)}
+.nw{white-space:nowrap}
+.small{font-size:20px}
+.wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+section{padding:84px 0; min-width:0}
+section>*{min-width:0}
+.kicker{font-size:20px; letter-spacing:.35em; color:var(--gold-deep); font-weight:700; margin-bottom:12px}
+h2.sec{font-size:40px; color:var(--ink)}
+h2.sec .gold{color:var(--gold-deep)}
+.lead{font-size:23px; color:var(--ink-soft)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 6px 24px rgba(90,70,30,.08); min-width:0}
+.card h3{font-size:26px; color:var(--ink)}
+.card p, .card li{color:var(--ink)}
+.grid{display:grid; gap:24px; min-width:0}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr} section{padding:60px 0} h2.sec{font-size:32px} body{font-size:21px}}
+
+/* ⑳ 頁首細線動畫：金色等高線輕呼吸 */
+header{position:sticky; top:0; z-index:50; background:rgba(250,245,234,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+.header-in{max-width:1080px; margin:0 auto; padding:14px 24px 0; display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; min-width:0}
+.brand{font-size:26px; font-weight:700; color:var(--ink); text-decoration:none}
+.brand small{font-size:20px; color:var(--gold-deep); font-weight:400}
+nav.top a{font-size:20px; color:var(--ink-soft); text-decoration:none; margin-left:18px}
+nav.top a:hover{color:var(--gold-deep)}
+.contour{display:block; width:100%; height:14px; margin-top:8px}
+.contour path{stroke:var(--gold); stroke-width:1.6; fill:none; opacity:.75; animation:breathe 5s ease-in-out infinite}
+.contour path:nth-child(2){animation-delay:1.2s; opacity:.45}
+.contour path:nth-child(3){animation-delay:2.4s; opacity:.3}
+@keyframes breathe{0%,100%{opacity:.25}50%{opacity:.85}}
+
+/* hero ⑧ 捲動縮框開場 */
+.hero{padding:56px 0 84px; text-align:center}
+.hero h1{font-size:64px; letter-spacing:.06em; margin:.2em 0 .1em}
+.hero h1 .x{color:var(--gold-deep)}
+.hero .sub{font-size:28px; color:var(--ink-soft)}
+.hero .meta{font-size:22px; margin-top:14px}
+.hero .meta b{color:var(--vermilion)}
+.hero-frame{margin:36px auto 0; max-width:960px; border-radius:24px; overflow:hidden; border:1px solid var(--line); box-shadow:0 18px 48px rgba(90,70,30,.18); transition:transform .6s ease, border-radius .6s ease; transform:scale(1); will-change:transform}
+.hero-frame.shrunk{transform:scale(.94); border-radius:40px}
+.hero-frame img{width:100%}
+.caption{font-size:20px; color:var(--ink-soft); margin-top:10px; text-align:center}
+@media(max-width:900px){.hero h1{font-size:44px} .hero .sub{font-size:24px}}
+
+/* ③ 數字跳動 */
+.stats{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:44px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 8px; min-width:0}
+.stat .num{font-size:52px; font-weight:700; color:var(--gold-deep); line-height:1.1}
+.stat .num .unit{font-size:24px}
+.stat .lbl{font-size:20px; color:var(--ink-soft); margin-top:6px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)} .stat:last-child{grid-column:1/-1}}
+
+/* ⑪ 文字升起 */
+.rise{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease}
+.rise.in{opacity:1; transform:none}
+
+/* ⑩ 金句跑馬燈 */
+.marquee{overflow:hidden; background:#2b2620; padding:16px 0; border-top:3px solid var(--gold); border-bottom:3px solid var(--gold)}
+.marquee-track{display:flex; gap:0; width:max-content; animation:scrollx 46s linear infinite}
+.marquee span{font-size:22px; color:#f3ead7; white-space:nowrap; padding:0 28px}
+.marquee span i{color:var(--gold-light); font-style:normal; padding-right:28px}
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 雙軌對照表 */
+table.compare{width:100%; border-collapse:collapse; background:var(--card); border-radius:16px; overflow:hidden; font-size:21px}
+table.compare th, table.compare td{border:1px solid var(--line); padding:18px 20px; text-align:left; vertical-align:top; color:var(--ink); min-width:0}
+table.compare th{background:#efe4c8; color:var(--ink); font-size:22px}
+table.compare td:first-child{font-weight:700; background:#faf5ea; color:var(--ink); white-space:nowrap}
+@media(max-width:900px){table.compare{font-size:20px} table.compare th,table.compare td{padding:12px}}
+
+/* 展區 */
+.zone-head{display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; min-width:0}
+.zone-head .txt{flex:1 1 420px; min-width:0}
+.zone-head figure{flex:1 1 320px; margin:0; min-width:0}
+.zone-head img{border-radius:18px; border:1px solid var(--line)}
+.quote-big{font-size:30px; font-weight:700; color:var(--vermilion); border-left:6px solid var(--gold); padding-left:20px; margin:28px 0}
+.tag{display:inline-block; font-size:20px; background:#efe4c8; color:var(--gold-deep); border-radius:999px; padding:4px 16px; margin:0 8px 8px 0; font-weight:700}
+
+/* 小美模擬器 */
+.sim-tabs{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px}
+.sim-tabs button, .btn{font-family:inherit; font-size:21px; cursor:pointer; border:2px solid var(--gold-deep); background:var(--card); color:var(--ink); border-radius:999px; padding:10px 22px; min-width:0}
+.sim-tabs button.on, .btn.primary{background:var(--gold-deep); color:#fffdf7}
+.btn.primary{border-color:var(--gold-deep)}
+.sim-panel{display:none}
+.sim-panel.on{display:block}
+.sim-panel .bubble{background:#f7efdc; border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:16px; color:var(--ink)}
+.sim-panel .bubble b{color:var(--vermilion)}
+input[type=range]{width:100%; accent-color:var(--gold-deep); height:36px}
+.slider-labels{display:flex; justify-content:space-between; font-size:20px; color:var(--ink-soft)}
+.role-btns{display:flex; gap:12px; flex-wrap:wrap}
+.role-card{margin-top:18px}
+.role-card ul{margin:8px 0; padding-left:1.2em}
+.role-card li{margin-bottom:.4em}
+
+/* 計數器 */
+.counter-box{text-align:center}
+.counter-box .big{font-size:56px; font-weight:700; color:var(--gold-deep)}
+.counter-box .bar{height:18px; background:#eee2c4; border-radius:999px; overflow:hidden; margin:16px 0}
+.counter-box .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--gold-light),var(--gold-deep)); width:0%; transition:width .5s ease}
+.stepper{display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap}
+.stepper button{font-size:26px; width:56px; height:56px; border-radius:50%; border:2px solid var(--gold-deep); background:var(--card); color:var(--gold-deep); cursor:pointer; font-family:inherit}
+
+/* 簡報輪播 ⑤ */
+.deck{background:#2b2620; border-radius:20px; padding:28px; color:#f3ead7}
+.deck .slide-img{border-radius:12px; overflow:hidden; position:relative; background:#000}
+.deck .slide-img img{width:100%}
+.laser{position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:radial-gradient(circle,rgba(255,80,60,.95) 0 30%,rgba(255,80,60,.25) 60%,transparent 70%); pointer-events:none; display:none; z-index:5}
+.deck h3{font-size:28px; color:#f3ead7; margin:20px 0 6px}
+.deck p{color:#e8dcc0; font-size:22px}
+.deck-ctrl{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:18px}
+.deck-ctrl button{font-family:inherit; font-size:21px; cursor:pointer; border:2px solid var(--gold-light); background:transparent; color:#f3ead7; border-radius:999px; padding:10px 24px}
+.deck-ctrl .pg{font-size:22px; color:#f3ead7; white-space:nowrap}
+.thumbs{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:18px}
+.thumbs button{padding:0; border:3px solid transparent; border-radius:8px; overflow:hidden; cursor:pointer; background:none; min-width:0}
+.thumbs button.on{border-color:var(--gold-light)}
+.thumbs img{width:100%; display:block}
+@media(max-width:900px){.thumbs{grid-template-columns:repeat(5,1fr)}}
+
+/* 對比滑桿 */
+.compare-slider{position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line); user-select:none}
+.compare-slider .pane{padding:34px 28px; min-height:260px}
+.compare-slider .pane-after{background:#efe4c8; color:var(--ink)}
+.compare-slider .pane-before{position:absolute; inset:0; background:#2b2620; color:#f3ead7; overflow:hidden}
+.compare-slider .pane-before h3{color:#f3ead7}
+.compare-slider .pane-before p{color:#e8dcc0}
+.compare-slider .pane-inner{width:100%; max-width:960px}
+.compare-slider h3{font-size:28px}
+.compare-slider .handle{position:absolute; top:0; bottom:0; width:4px; background:var(--gold-light); left:50%; z-index:3}
+.compare-slider .handle::after{content:"◂ ▸ 拖曳"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--gold-deep); color:#fffdf7; font-size:20px; padding:8px 14px; border-radius:999px; white-space:nowrap}
+
+/* 深色金句區（白底卡片字色明確指定，防白字白底） */
+.dark-zone{background:#2b2620; color:#f3ead7}
+.dark-zone h2.sec{color:#f3ead7}
+.dark-zone .lead{color:#e8dcc0}
+.dark-zone .card{background:#fffdf7; border-color:#d9bd7a}
+.dark-zone .card h3{color:#2b2620}
+.dark-zone .card p{color:#4a4238}
+.dark-zone .big-quote{font-size:34px; font-weight:700; color:#f3ead7; text-align:center; line-height:1.6}
+.dark-zone .big-quote em{color:var(--gold-light); font-style:normal}
+
+/* 歌曲卡 */
+.song-card{display:flex; flex-direction:column}
+.song-card .style{font-size:20px; color:var(--gold-deep); font-weight:700}
+.song-card .dur{font-size:20px; color:var(--ink-soft)}
+.song-card blockquote{margin:16px 0; padding:14px 18px; background:#f7efdc; border-left:5px solid var(--gold); color:var(--ink); font-size:22px}
+.song-card .btn{align-self:flex-start; text-decoration:none; display:inline-block}
+
+/* 影音 */
+.media-card audio{width:100%; margin-top:12px}
+.lazy-video{position:relative; border-radius:14px; overflow:hidden; cursor:pointer; border:1px solid var(--line); background:#000}
+.lazy-video img{width:100%; aspect-ratio:9/16; object-fit:cover; max-height:520px; margin:0 auto}
+.lazy-video .play{position:absolute; inset:0; display:flex; align-items:center; justify-content:center}
+.lazy-video .play i{font-style:normal; font-size:22px; background:rgba(43,38,32,.82); color:#fffdf7; border:3px solid var(--gold-light); border-radius:999px; padding:14px 28px}
+.lazy-video video{width:100%; max-height:640px; background:#000}
+.media-note{font-size:20px; color:var(--ink-soft)}
+
+/* CTA ㉝ */
+.cta{text-align:center}
+.daily-quote{font-size:30px; font-weight:700; color:var(--vermilion); margin:18px 0 6px}
+.stamp-zone{position:relative; display:inline-block; margin:26px auto; padding:30px 44px; border:3px dashed var(--gold-deep); border-radius:18px; background:var(--card); min-width:min(560px,90%)}
+.stamp{position:absolute; right:18px; top:-24px; transform:rotate(10deg) scale(2); opacity:0; transition:opacity .3s ease, transform .3s ease; font-size:26px; font-weight:700; color:var(--vermilion); border:4px solid var(--vermilion); border-radius:12px; padding:6px 16px; background:rgba(255,253,247,.9)}
+.stamp.show{opacity:1; transform:rotate(10deg) scale(1)}
+.confetti{position:fixed; top:-20px; width:12px; height:18px; z-index:99; pointer-events:none; animation:fall 3s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg); opacity:.2}}
+.progress-line{font-size:20px; color:var(--ink-soft)}
+
+/* ⑲ 段落導覽小圓點 */
+.dots{position:fixed; right:22px; top:50%; transform:translateY(-50%); z-index:60; display:flex; flex-direction:column; gap:14px}
+.dots a{position:relative; display:block; width:12px; height:12px; border-radius:999px; background:#cbb98d; transition:all .3s ease}
+.dots a.on{width:12px; height:34px; background:var(--gold-deep)}
+.dots a span{position:absolute; right:24px; top:50%; transform:translateY(-50%); background:#2b2620; color:#f3ead7; font-size:19px; padding:4px 12px; border-radius:8px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s}
+.dots a:hover span{opacity:1}
+.to-top{position:fixed; right:22px; bottom:24px; z-index:60; width:56px; height:56px; border-radius:50%; border:2px solid var(--gold-deep); background:var(--card); color:var(--gold-deep); font-size:24px; cursor:pointer; display:none; font-family:inherit}
+.to-top.show{display:block}
+@media(max-width:900px){.dots{display:none}}
+
+/* 頁尾 */
+footer{background:#2b2620; color:#f3ead7; padding:56px 0 64px; text-align:center}
+footer .f-line{font-size:22px; color:#f3ead7; margin:10px 0}
+footer a{font-size:22px; color:var(--gold-light); text-decoration:underline}
+footer a:hover{color:#fff}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .rise{opacity:1; transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="brand" href="#top">姓名學 × AI <small>大樹教練 × 陳龍老師</small></a>
+    <nav class="top" aria-label="站內導覽">
+      <a href="#compare">雙軌對照</a>
+      <a href="#ai">AI 語音</a>
+      <a href="#nameology">姓名學</a>
+      <a href="#media">歌曲影音</a>
+      <a href="#cta">知行合一</a>
+    </nav>
+  </div>
+  <svg class="contour" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 7 Q 150 1 300 7 T 600 7 T 900 7 T 1200 7"/>
+    <path d="M0 10 Q 150 4 300 10 T 600 10 T 900 10 T 1200 10"/>
+    <path d="M0 4 Q 150 10 300 4 T 600 4 T 900 4 T 1200 4"/>
+  </svg>
+</header>
+
+<main id="top">
+
+<!-- 1. hero -->
+<section class="hero" data-nav="開場">
+  <div class="wrap">
+    <p class="kicker rise">2026 年 12 月 4 日・台北・講座成果展示</p>
+    <h1 class="rise">姓名學 <span class="x">×</span> AI</h1>
+    <p class="sub rise">東方識人之眼 × 現代科技之耳</p>
+    <p class="meta rise"><b>大樹教練</b> × <b>陳龍老師</b><span class="nw">（35 年姓名學資歷）</span></p>
+    <figure class="hero-frame rise" id="heroFrame">
+      <img src="assets/media-generation-hero-lecture-0-f1e726dd-cf63-4c19-963e-2ababc23f618.webp" alt="講座現場背影與滿場聽眾的水彩插畫">
+    </figure>
+    <p class="caption">情境插畫：講座現場背影與滿場聽眾（水彩風格，非現場照片）</p>
+    <div class="stats">
+      <div class="stat"><div class="num"><span class="count" data-target="35">0</span><span class="unit">年</span></div><div class="lbl">陳龍老師資歷</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="10">0</span><span class="unit">頁</span></div><div class="lbl">老師 5 分鐘簡報</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="2">0</span><span class="unit">首</span></div><div class="lbl">原創歌曲</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="2">0</span><span class="unit">集</span></div><div class="lbl">Podcast 對談</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="2">0</span><span class="unit">支</span></div><div class="lbl">現場短片</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ 金句跑馬燈 -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- 2. 雙軌對照 -->
+<section id="compare" data-nav="雙軌對照">
+  <div class="wrap">
+    <p class="kicker rise">雙軌對照</p>
+    <h2 class="sec rise">現代科技之耳 <span class="gold">×</span> 東方古法之眼</h2>
+    <p class="lead rise">同一場講座，兩種看人的方法。一個聽你說話，一個看你名字；一個破除溝通的壓抑，一個破除改運的幻想。</p>
+    <div style="overflow-x:auto; margin-top:28px">
+    <table class="compare rise">
+      <tr><th>對照面向</th><th>現代科技之耳（AI 語音）</th><th>東方古法之眼（姓名學）</th></tr>
+      <tr><td>工具本質</td><td>無靈魂、但文字吞吐量無限的科學工具，像高鐵、電燈一樣，不必神話，也不必焦慮。</td><td>老祖宗傳承千年的識人數，一秒看懂一個人的底層性格。</td></tr>
+      <tr><td>輸入與共振</td><td>開口說話即是最佳提示詞，聲調、停頓都是最高密度的素材。</td><td>出生原名自帶細胞深層共振，數十年、數百萬次呼喚寫進身份認同。</td></tr>
+      <tr><td>痛點破解</td><td>破除社交疲憊與溝通壓抑——大象鐵鍊效應：被否定久了，就以為「說了也沒用」。</td><td>破除改名開外掛幻想——塑身衣與體脂率：換了喜歡的衣服，體脂率依然這麼高。</td></tr>
+      <tr><td>性格設定</td><td>從聽話的 ChatGPT 到叛逆的 Grok，角色一換，語氣立刻跟著換。</td><td>為師者堅持真知灼見與正知正見，35 年來不為利益改變初衷。</td></tr>
+      <tr><td>終極產出</td><td>口述轉商業計畫與多媒體創作：開車聊一兩個小時，到站就能輸出完整計畫書。</td><td>把對的人放在對的崗位，知命掌運，改變今生。</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- 3. AI 語音展區 -->
+<section id="ai" data-nav="AI 語音展區">
+  <div class="wrap">
+    <p class="kicker rise">大樹教練・AI 語音展區</p>
+    <h2 class="sec rise">說話，就是 <span class="gold">最好的提示詞</span></h2>
+    <div class="zone-head rise" style="margin-top:20px">
+      <div class="txt">
+        <p class="lead">AI 不是神，也不是敵人。它是一台更會算文字的計算機——而你早就擁有的最強大武器，是你的聲音。</p>
+      </div>
+      <figure>
+        <img src="assets/media-generation-ai-listen-0-81865aa4-900a-49c9-923b-2fb558120c71.webp" alt="深夜女子在窗邊講電話、窗外是台北 101 夜景的水彩插畫">
+        <figcaption class="caption">情境插畫：深夜裡，有人願意慢慢聽你說（水彩風格，非真人照片）</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card rise"><h3>計算機比喻</h3><p>百年前，計算機幫人算大數字；今天，AI 幫人處理博文多學。本質都是無靈魂的科學工具，像高鐵、電燈一樣，不必神話，也不必焦慮。</p></div>
+      <div class="card rise"><h3>一晚讀八萬本書</h3><p>人類一晚精讀數本書，AI 單晚可吞吐超過八萬本書。教練小時候在桃園學楊氏速讀，那時就知道：讀得快不是目的，讀進去、化成自己的話才是。</p></div>
+      <div class="card rise"><h3>說話是最好的提示詞</h3><p>打字要堆形容詞，說話的聲調、表情直接就是最高密度的原創素材。開車一兩個小時邊聊邊想，到站就能輸出完整商業計畫書。</p></div>
+    </div>
+
+    <div class="card rise" style="margin-top:28px">
+      <h3>小美語音互動模擬器</h3>
+      <p>現場示範的三個情境，點一點就懂：AI 沒有脾氣，只有角色與指令。</p>
+      <div class="sim-tabs" role="tablist">
+        <button class="on" data-sim="a">A・指令約束</button>
+        <button data-sim="b">B・情緒校準</button>
+        <button data-sim="c">C・角色切換</button>
+      </div>
+      <div class="sim-panel on" id="sim-a">
+        <p>現場規則：只有聽到「小美請回答」才能說話。試試看——</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <button class="btn primary" id="callXiaomei">小美請回答</button>
+          <button class="btn" id="interruptBtn">不等指令，直接插話</button>
+        </div>
+        <div class="bubble" id="simAResult">小美正在待命。請先說出喚醒語。</div>
+        <p class="small" style="margin-top:14px">同時，後台被指派把整場演講整理成 Word／PDF——一邊聽，一邊產出，這就是語音工作的日常。</p>
+      </div>
+      <div class="sim-panel" id="sim-b">
+        <p>拖動滑桿，聽聽 AI 的語氣怎麼跟著變：</p>
+        <input type="range" id="moodRange" min="0" max="100" value="30" aria-label="情緒校準滑桿">
+        <div class="slider-labels"><span>◂ 輕浮隨便</span><span>溫暖包容 ▸</span></div>
+        <div class="bubble" id="moodResult">目前語氣：偏輕浮——「喔，是喔，知道了啦。」</div>
+      </div>
+      <div class="sim-panel" id="sim-c">
+        <p>同一個大腦，換個角色，立刻換一種專業：</p>
+        <div class="role-btns">
+          <button class="btn" data-role="sommelier">頂級侍酒師</button>
+          <button class="btn" data-role="lawyer">加重竊盜罪律師</button>
+          <button class="btn" data-role="almanac">農民曆相剋專家</button>
+        </div>
+        <div class="role-card" id="roleCard"><p>點一個角色，看看 AI 怎麼「上身」。</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card rise">
+        <h3>大象與細鐵鍊</h3>
+        <p>幼象被細鐵鍊拴住，長大後力大無窮，仍不敢掙脫。人也一樣：被否定久了，就以為「說了也沒用」，把話全吞回肚子裡。</p>
+        <p>AI 的價值就在這裡——一個永遠不會打斷你、不會嫌你煩的傾聽容器，讓被拴住的話，重新有地方去。</p>
+      </div>
+      <div class="card rise counter-box">
+        <h3>「每日兩萬字」紓壓計數器</h3>
+        <p class="small">今天在職場或家裡，有幾次「欲言又止」？每按一次，算一次沒說出口的心裡話。</p>
+        <div class="stepper">
+          <button id="minusWord" aria-label="減少一次">−</button>
+          <span class="big"><span id="heldCount">0</span> 次</span>
+          <button id="plusWord" aria-label="增加一次">＋</button>
+        </div>
+        <div class="bar"><i id="wordBar"></i></div>
+        <p id="wordResult">今日未釋放的字數缺口：約 0 字（目標：每天說滿 20,000 字）</p>
+        <p class="small">基準：洪蘭教授研究指出，女性平均每日需要說滿兩萬至三萬字，才覺得幸福滿足。以上換算為估算（每次欲言又止約 120 字），不是精確測量。</p>
+        <p><b>推薦：</b>把這些話說給語音 AI 聽——它不會累、不會打斷你，是無疲勞的傾聽容器。</p>
+      </div>
+    </div>
+
+    <div class="card rise" style="margin-top:28px">
+      <h3>半夜通話三小時</h3>
+      <p>有位朋友半夜打來，一口氣說了三小時。教練聽到凌晨兩三點，清晨五點起床，趕 <span class="nw">6:02</span> 的高鐵。</p>
+      <p>真人朋友做不到每天這樣聽，AI 可以。這不是要取代朋友，而是讓「想說的話」先有一個出口，人才有力氣回去面對真實的人。</p>
+      <p class="quote-big">「你說話就是題材，這就是為什麼你一定要用講的。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 姓名學展區 -->
+<section id="nameology" data-nav="姓名學展區">
+  <div class="wrap">
+    <p class="kicker rise">陳龍老師・姓名學展區</p>
+    <h2 class="sec rise">35 年來，<span class="gold">堅持不幫任何一個人改名字</span></h2>
+    <p class="lead rise">這是整場講座最反直覺的一句話。放著錢不賺，因為老師看得比誰都清楚：名字不是衣服，換一件，人生不會跟著換。</p>
+
+    <div class="deck rise" style="margin-top:32px">
+      <div class="slide-img" id="slideBox">
+        <img id="slideImg" src="assets/slides/slide-01.webp" alt="陳龍老師簡報第 1 頁">
+        <div class="laser" id="laser"></div>
+      </div>
+      <h3 id="slideTitle">封面：姓名學的東方智慧</h3>
+      <p id="slideDesc">陳龍老師的識人與知命之道，正知正見。</p>
+      <div class="deck-ctrl">
+        <button id="prevSlide">◂ 上一頁</button>
+        <span class="pg"><span id="slideNum">1</span> / 10</span>
+        <button id="nextSlide">下一頁 ▸</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="small" style="color:#e8dcc0; margin-top:14px">操作：左右箭頭、鍵盤方向鍵或空白鍵切換；點小圖可跳頁；滑鼠移到大圖上會出現簡報筆光點。</p>
+    </div>
+
+    <div class="card rise" style="margin-top:28px">
+      <h3>衣服與身材：拖曳對比</h3>
+      <p>向右拖，穿上名牌塑身衣；向左拖，看見真實的自己。</p>
+      <div class="compare-slider" id="clothesSlider">
+        <div class="pane pane-after">
+          <div class="pane-inner">
+            <h3>右邊：真實的體脂率與細胞頻率</h3>
+            <p>衣服脫下來，體脂率一分都沒少。原名長期互動帶來的底層性格、優點與缺點，原封不動都在。</p>
+            <p><b>老師名言：「外衣可換，骨肉未變。」</b></p>
+          </div>
+        </div>
+        <div class="pane pane-before" id="clothesBefore">
+          <div class="pane-inner">
+            <h3>左邊：穿上名牌塑身衣（表面改名）</h3>
+            <p>看起來瘦了、好聽了，證件上的名字也換了。但內在的命運體質率，根本沒有改變。</p>
+            <p>剛改名覺得順利，過一陣子又在同樣的地方跌倒——因為改的只是外衣。</p>
+          </div>
+        </div>
+        <div class="handle" id="clothesHandle"></div>
+      </div>
+      <input type="range" id="clothesRange" min="0" max="100" value="50" aria-label="衣服與身材對比滑桿" style="margin-top:16px">
+    </div>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card rise">
+        <h3>與生俱來的力量：量子共振</h3>
+        <p>出生原名經過數十年、數百萬次呼喚，早已寫進身份認同。原名所顯示的性格特質，不是換一個新名字就能抹除的。</p>
+        <p class="small">註：此處的「量子共振」是陳龍老師用的比喻，理解為心理學與行為科學的長期共振機制，不是嚴格的量子力學。</p>
+      </div>
+      <div class="card rise">
+        <h3>跨界應用：老外也能算嗎？</h3>
+        <p>單純英文音譯行不通：同一個 <span class="nw">Steve</span> 翻成史蒂夫，同一個 <span class="nw">Trump</span> 在台灣翻成川普、在對岸翻成特朗普——稱呼混亂，算不出穩定的結果。</p>
+        <p>例外是真心認同中華文化、長期順手使用正式中文名字的人：名字成為自我認同的一部分，在社會中產生長期互動，才具備參考價值。</p>
+      </div>
+    </div>
+
+    <div class="card rise" style="margin-top:28px">
+      <h3>盲目尋求改變的代價：磁場混亂</h3>
+      <p>聽說哪個名字會發財就一直改名，內在細胞早已習慣原名的頻率，卻不斷用新的表面標籤去覆蓋——大腦不知道該遵循哪一套行為準則，漸漸失去原本的自己，變得更加迷惘。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 深色金句區 -->
+<section class="dark-zone">
+  <div class="wrap">
+    <p class="kicker rise" style="color:#d9bd7a">為師之道・終極願景</p>
+    <p class="big-quote rise">「<em>35 年來，我堅持不幫任何一個人改名字。</em>」<br>不為利益改變初衷——真知灼見，不忘初心。</p>
+    <div class="grid g2" style="margin-top:36px">
+      <div class="card rise"><h3>人如其名，名留千古</h3><p>老師的終極願景，是把老祖宗的智慧普及到家家戶戶：讓每個人看懂自己與生俱來的說明書，做到知命掌運，改變今生。</p></div>
+      <div class="card rise"><h3>餘韻：一首關於「名字」的歌</h3><p>簡報最後一頁，老師留下一句話：「你得有想法，才能有做法。」——而這場講座的兩個回應，就是下面這兩首歌。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5+6. 歌曲、Podcast 與短片 -->
+<section id="media" data-nav="歌曲與影音">
+  <div class="wrap">
+    <p class="kicker rise">原創歌曲</p>
+    <h2 class="sec rise">兩首歌，唱出 <span class="gold">名字的重量</span></h2>
+    <p class="lead rise">皆為 <span class="nw">bymyway7</span> 於 <span class="nw">2026 年 12 月 4 日</span>以 <span class="nw">Suno V6-MINI</span> 製作。點按鈕前往 Suno 收聽完整版。</p>
+    <div class="grid g2" style="margin-top:28px">
+      <article class="card song-card rise">
+        <h3>《袖裡乾坤》</h3>
+        <p><span class="style">1980 年代港劇主題曲風</span>　<span class="dur">4 分 47 秒</span></p>
+        <p>磅礡管弦樂＋古箏二胡，男聲主唱。</p>
+        <blockquote>「天地悠悠，一筆一畫皆是緣……何須借衣掩風霜，此身本就是乾坤。」</blockquote>
+        <a class="btn primary" href="https://suno.com/song/fabf4875-385e-4606-9aff-800ce36bef89?sh=j8yi82PLCOq2pyeL" target="_blank" rel="noopener">前往 Suno 收聽 ▸</a>
+      </article>
+      <article class="card song-card rise">
+        <h3>《知命才能掌運》</h3>
+        <p><span class="style">華語快節奏嘻哈</span>　<span class="dur">2 分 56 秒</span></p>
+        <p>boom bap＋古琴竹笛＋808 低音，饒舌男聲。</p>
+        <blockquote>「別以為換個名字就能開外掛，聽清楚，這不是神話，是老祖宗的密碼。」</blockquote>
+        <a class="btn primary" href="https://suno.com/song/3915b187-1682-44a8-b9f6-3f67ea97151e?sh=vdUl22QWOTc0oJbN" target="_blank" rel="noopener">前往 Suno 收聽 ▸</a>
+      </article>
+    </div>
+
+    <h2 class="sec rise" style="margin-top:72px">Podcast <span class="gold">深度對談</span> ＋ 現場短片</h2>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card media-card rise">
+        <h3>姓名學深度對談</h3>
+        <p><span class="nw">16 分 27 秒</span>｜談改名迷思與量子共振：為什麼原名影響力最大，改名只是換了一件塑身衣。</p>
+        <audio controls preload="none" src="assets/podcast-nameology.m4a"></audio>
+      </div>
+      <div class="card media-card rise">
+        <h3>AI 語音思維深度對談</h3>
+        <p><span class="nw">14 分 04 秒</span>｜談說話就是最好的提示詞，以及 AI 如何成為無疲勞的情緒容器。</p>
+        <audio controls preload="none" src="assets/podcast-ai.m4a"></audio>
+      </div>
+      <div class="card media-card rise">
+        <h3>短片・AI 篇（61 秒）</h3>
+        <p>女人一天要說滿兩萬個字——說不出口的話，都去了哪裡？</p>
+        <div class="lazy-video" data-video="assets/video-ai.mp4">
+          <img src="assets/poster-ai.jpg" alt="AI 篇短片海報">
+          <div class="play"><i>▶ 點一下播放短片</i></div>
+        </div>
+        <p class="media-note">點一下才載入影片，節省流量。</p>
+      </div>
+      <div class="card media-card rise">
+        <h3>短片・姓名學篇（62 秒）</h3>
+        <p>陳怡君中醫師的名牌上寫著「換個吉利的新名字」——改名，真的能改命嗎？塑身衣比喻一次說清楚。</p>
+        <div class="lazy-video" data-video="assets/video-nameology.mp4">
+          <img src="assets/poster-nameology.jpg" alt="姓名學篇短片海報">
+          <div class="play"><i>▶ 點一下播放短片</i></div>
+        </div>
+        <p class="media-note">點一下才載入影片，節省流量。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section id="cta" data-nav="知行合一">
+  <div class="wrap cta">
+    <p class="kicker rise">知行合一</p>
+    <h2 class="sec rise">今天，<span class="gold">先做一件小事</span></h2>
+    <p class="lead rise">每日一推金句——每天自動換一句：</p>
+    <p class="daily-quote rise" id="dailyQuote"></p>
+    <p class="small rise">（依今天日期輪換五句金句之一）</p>
+    <div class="stamp-zone rise">
+      <div class="stamp" id="stamp">已承諾 ✓</div>
+      <p style="margin-bottom:16px">選一個承諾，按下去，蓋個章：</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap">
+        <button class="btn primary" data-pledge="今日發聲承諾">今日發聲承諾</button>
+        <button class="btn primary" data-pledge="姓名探索啟程">姓名探索啟程</button>
+      </div>
+      <p class="progress-line" id="pledgeStatus" style="margin-top:16px">還沒蓋章——今天的承諾，等你來按。</p>
+      <p class="progress-line">進度只存在這台裝置的瀏覽器裡，換裝置不會同步。</p>
+    </div>
+    <p class="lead rise" style="margin-top:24px">與其花錢換一件塑身衣，不如好好鍛鍊自己內在的體質。<br>理解自己，接納自己，把自己放在最對的位置上——這才是真正的知命掌運。</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="dots" id="dots" aria-label="段落導覽"></nav>
+<button class="to-top" id="toTop" aria-label="回頂端">↑</button>
+
+<footer>
+  <div class="wrap">
+    <p class="f-line">本網頁由 Muse AI 製作</p>
+    <p class="f-line">出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></p>
+    <p class="f-line">友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a></p>
+    <p class="f-line"><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團</a></p>
+    <p class="f-line small" style="color:#cbb98d; margin-top:24px">2026 年 12 月 4 日・台北「姓名學 × AI」講座成果展示｜本頁插畫皆為情境插畫，非現場照片；陳龍老師未提供真實照片，故本頁不使用任何人像照片。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ㉑ 中文標題不留孤字：綁最後 4 個字 */
+document.querySelectorAll("h1,h2.sec,h3").forEach(function(el){
+  var nodes = Array.from(el.childNodes);
+  var last = nodes[nodes.length-1];
+  if(last && last.nodeType===3){
+    var t = last.textContent;
+    if(t.length>4){
+      var head = t.slice(0,-4), tail = t.slice(-4);
+      var span = document.createElement("span");
+      span.className="nw"; span.textContent=tail;
+      last.textContent=head; el.appendChild(span);
+    }
+  }
+});
+
+/* ⑪ 文字升起 */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll(".rise").forEach(function(el){ io.observe(el); });
+
+/* ③ 數字跳動 */
+var cio = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    var target = +e.target.dataset.target, t0 = null;
+    if(reduceMotion){ e.target.textContent = target; return; }
+    function tick(ts){
+      if(!t0) t0=ts;
+      var p = Math.min((ts-t0)/1200,1);
+      e.target.textContent = Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+},{threshold:.5});
+document.querySelectorAll(".count").forEach(function(el){ cio.observe(el); });
+
+/* ⑧ 捲動縮框開場 */
+var frame = document.getElementById("heroFrame");
+function onScrollFrame(){
+  var y = window.scrollY||0;
+  if(y>60) frame.classList.add("shrunk"); else frame.classList.remove("shrunk");
+}
+window.addEventListener("scroll", onScrollFrame, {passive:true});
+onScrollFrame();
+
+/* ⑩ 金句跑馬燈 */
+var quotes = ["只有不會用人的人，沒有不可以用的對象。","你說話就是題材，這就是為什麼你一定要用講的。","外衣可換，骨肉未變。","你得有想法，才能有做法。","知命掌運，改變今生。","最貴的酒不一定最好喝，對的酒是在對的時間配對的食物。"];
+var track = document.getElementById("marqueeTrack");
+var html = quotes.map(function(q){ return "<span><i>◆</i>"+q+"</span>"; }).join("");
+track.innerHTML = html + html;
+
+/* ⑲ 段落導覽小圓點（最多 6 顆） */
+var dotsNav = document.getElementById("dots");
+var secs = Array.from(document.querySelectorAll("[data-nav]")).slice(0,6);
+secs.forEach(function(s){
+  var a = document.createElement("a");
+  a.href = "#"+s.id;
+  a.innerHTML = "<span>"+s.dataset.nav+"</span>";
+  a.addEventListener("click", function(ev){ ev.preventDefault(); s.scrollIntoView({behavior: reduceMotion?"auto":"smooth"}); });
+  dotsNav.appendChild(a);
+});
+var dotLinks = Array.from(dotsNav.children);
+var toTop = document.getElementById("toTop");
+function onScrollDots(){
+  var y = window.scrollY||0;
+  toTop.classList.toggle("show", y>500);
+  var current = 0;
+  secs.forEach(function(s,i){ if(s.getBoundingClientRect().top < window.innerHeight*0.4) current=i; });
+  dotLinks.forEach(function(a,i){ a.classList.toggle("on", i===current); });
+}
+window.addEventListener("scroll", onScrollDots, {passive:true});
+onScrollDots();
+toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduceMotion?"auto":"smooth"}); });
+
+/* 小美模擬器 */
+document.querySelectorAll(".sim-tabs button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".sim-tabs button").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    document.querySelectorAll(".sim-panel").forEach(function(p){ p.classList.remove("on"); });
+    document.getElementById("sim-"+btn.dataset.sim).classList.add("on");
+  });
+});
+document.getElementById("callXiaomei").addEventListener("click", function(){
+  document.getElementById("simAResult").innerHTML = "<b>小美：</b>「我在，請說。我會把你說的每一句都記下來，等等整理成重點。」——聽到喚醒語，才開口。";
+});
+document.getElementById("interruptBtn").addEventListener("click", function(){
+  document.getElementById("simAResult").innerHTML = "<b>教練當場糾正：</b>「我現在有叫小美嗎？」——沒有喚醒語就插話，AI 也要被糾正。規矩先講清楚，工具才聽話。";
+});
+var mood = document.getElementById("moodRange");
+function moodText(){
+  var v = +mood.value, el = document.getElementById("moodResult");
+  if(v<35) el.textContent = "目前語氣：偏輕浮——「喔，是喔，知道了啦。」";
+  else if(v<70) el.textContent = "目前語氣：平穩中性——「我聽到了，你慢慢說，我在記。」";
+  else el.innerHTML = "目前語氣：溫暖包容——「<b>不管你現在多難過，我都在這裡很慢、很輕的聽你說，你可以把心裡的話慢慢放出來，我在。</b>」";
+}
+mood.addEventListener("input", moodText); moodText();
+
+var roles = {
+  sommelier: "<h3>頂級侍酒師</h3><p>五大酒莊：拉菲、羅曼尼康帝、拉圖、木桐、侯伯王。</p><ul><li>看品種</li><li>看產區年份</li><li>看場合口感</li></ul><p><b>金句：</b>「最貴的酒不一定最好喝，對的酒是在對的時間配對的食物。」</p>",
+  lawyer: "<h3>加重竊盜罪律師</h3><p>偷三千元的東西，也觸犯刑法第 321 條加重竊盜罪：六個月以上、五年以下有期徒刑，得併科五十萬元以下罰金。</p><p>不會因為金額小，就只罰一點點——法條看的是行為，不是金額。</p>",
+  almanac: "<h3>農民曆相剋專家</h3><p>民間傳說：綠豆與狗肉、番茄、西瓜相剋。</p><p>現代醫學目前沒有證實。AI 面對這種幾千年的文化矛盾，不選邊站，而是把兩邊都攤開來，包容矛盾、找出平衡——這正是它「懂太多」的猶豫。</p>"
+};
+document.querySelectorAll("[data-role]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-role]").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    document.getElementById("roleCard").innerHTML = roles[btn.dataset.role];
+  });
+});
+
+/* 每日兩萬字計數器 */
+var held = 0;
+function renderWord(){
+  document.getElementById("heldCount").textContent = held;
+  var gap = held*120;
+  var pct = Math.min(gap/20000*100,100);
+  document.getElementById("wordBar").style.width = pct+"%";
+  document.getElementById("wordResult").textContent =
+    "今日未釋放的字數缺口：約 "+gap.toLocaleString("zh-Hant")+" 字（目標：每天說滿 20,000 字；已釋放 "+pct.toFixed(1)+"％）";
+}
+document.getElementById("plusWord").addEventListener("click", function(){ held=Math.min(held+1,200); renderWord(); });
+document.getElementById("minusWord").addEventListener("click", function(){ held=Math.max(held-1,0); renderWord(); });
+renderWord();
+
+/* ⑤ 簡報筆模式 */
+var slides = [
+  {t:"封面：姓名學的東方智慧", d:"陳龍老師的識人與知命之道，正知正見。"},
+  {t:"一秒識人的東方智慧", d:"識人、善用、成事。「只有不會用人的人，沒有不可以用的對象。」"},
+  {t:"人生的捷徑與彎路", d:"精準導航 → 順流而行，知人善用；盲目摸索 → 多走彎路，撞了牆也不知為何。"},
+  {t:"與生俱來的力量", d:"名字的「量子共振」；出生原名影響力最大，許多人改名後未如所願，最終換回本名。"},
+  {t:"迷思與真相", d:"改名就能「開外掛」？塑身衣 vs 體脂率——換了喜歡的衣服，體脂率依然這麼高。"},
+  {t:"盲目尋求改變的代價", d:"磁場混亂——打破了原本細胞層面的量子共振，反而失去人生定錨。"},
+  {t:"跨界應用：老外也能算嗎？", d:"極度認同中華文化＋中文名用得非常順手 → 具備極大的參考價值；單純英文音譯（Steve 翻成史蒂夫、Trump 翻成川普或特朗普）→ 稱呼混亂，無法產生穩定的共振效應。"},
+  {t:"為師之道", d:"真知灼見，不忘初心。「35 年來，我堅持不幫任何一個人改名字。」不為利益改變初衷。"},
+  {t:"終極願景", d:"老祖宗的智慧，家家戶戶的明燈。知命掌運，改變今生。人如其名，名留千古。"},
+  {t:"餘韻：請寫一首關於「名字」的歌", d:"「你得有想法，才能有做法。」"}
+];
+var cur = 0;
+var slideImg = document.getElementById("slideImg");
+var thumbsBox = document.getElementById("thumbs");
+slides.forEach(function(s,i){
+  var b = document.createElement("button");
+  b.setAttribute("aria-label","跳到第 "+(i+1)+" 頁");
+  var im = document.createElement("img");
+  im.src = "assets/slides/slide-"+String(i+1).padStart(2,"0")+".jpg";
+  im.alt = "簡報第 "+(i+1)+" 頁縮圖";
+  b.appendChild(im);
+  b.addEventListener("click", function(){ showSlide(i); });
+  thumbsBox.appendChild(b);
+});
+function showSlide(i){
+  cur = (i+slides.length)%slides.length;
+  slideImg.src = "assets/slides/slide-"+String(cur+1).padStart(2,"0")+".jpg";
+  slideImg.alt = "陳龍老師簡報第 "+(cur+1)+" 頁";
+  document.getElementById("slideTitle").textContent = slides[cur].t;
+  document.getElementById("slideDesc").textContent = slides[cur].d;
+  document.getElementById("slideNum").textContent = cur+1;
+  Array.from(thumbsBox.children).forEach(function(b,j){ b.classList.toggle("on", j===cur); });
+}
+document.getElementById("prevSlide").addEventListener("click", function(){ showSlide(cur-1); });
+document.getElementById("nextSlide").addEventListener("click", function(){ showSlide(cur+1); });
+document.addEventListener("keydown", function(e){
+  if(e.key==="ArrowRight" || e.key===" "){ showSlide(cur+1); if(e.key===" ") e.preventDefault(); }
+  if(e.key==="ArrowLeft"){ showSlide(cur-1); }
+});
+showSlide(0);
+var slideBox = document.getElementById("slideBox"), laser = document.getElementById("laser");
+slideBox.addEventListener("mousemove", function(e){
+  var r = slideBox.getBoundingClientRect();
+  laser.style.display = "block";
+  laser.style.left = (e.clientX-r.left)+"px";
+  laser.style.top = (e.clientY-r.top)+"px";
+});
+slideBox.addEventListener("mouseleave", function(){ laser.style.display = "none"; });
+
+/* 衣服與身材對比滑桿 */
+var cRange = document.getElementById("clothesRange");
+function renderClothes(){
+  var v = +cRange.value;
+  document.getElementById("clothesBefore").style.width = v+"%";
+  document.getElementById("clothesHandle").style.left = v+"%";
+}
+cRange.addEventListener("input", renderClothes); renderClothes();
+
+/* ㉟ 影片點了才載入 */
+document.querySelectorAll(".lazy-video").forEach(function(box){
+  box.addEventListener("click", function(){
+    if(box.querySelector("video")) return;
+    var v = document.createElement("video");
+    v.controls = true; v.preload = "auto"; v.playsInline = true;
+    v.src = box.dataset.video;
+    box.innerHTML = "";
+    box.appendChild(v);
+    box.style.cursor = "default";
+    v.play().catch(function(){});
+  }, {once:true});
+});
+
+/* ㉞ 每日一推（依今天日期輪換五句） */
+var daily = [
+  "只有不會用人的人，沒有不可以用的對象。",
+  "你說話就是題材，這就是為什麼你一定要用講的。",
+  "外衣可換，骨肉未變。",
+  "你得有想法，才能有做法。",
+  "知命掌運，改變今生。"
+];
+var today = new Date();
+var dayIndex = Math.floor(today.getTime()/86400000) % daily.length;
+document.getElementById("dailyQuote").textContent = "「"+daily[dayIndex]+"」";
+
+/* ㉝ 蓋章護照＋撒彩帶（28 片純 CSS 彩帶，3 秒清掉） */
+var stamp = document.getElementById("stamp");
+var statusEl = document.getElementById("pledgeStatus");
+function loadPledges(){
+  try{
+    var done = JSON.parse(localStorage.getItem("name-ai-1204-pledges")||"[]");
+    if(done.length){
+      stamp.classList.add("show");
+      statusEl.textContent = "已蓋章："+done.join("、")+"（存在這台裝置，換裝置不會同步）";
+    }
+  }catch(e){}
+}
+loadPledges();
+document.querySelectorAll("[data-pledge]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var name = btn.dataset.pledge, done = [];
+    try{ done = JSON.parse(localStorage.getItem("name-ai-1204-pledges")||"[]"); }catch(e){ done=[]; }
+    if(done.indexOf(name)===-1) done.push(name);
+    try{ localStorage.setItem("name-ai-1204-pledges", JSON.stringify(done)); }catch(e){}
+    stamp.classList.add("show");
+    statusEl.textContent = "已蓋章："+done.join("、")+"（存在這台裝置，換裝置不會同步）";
+    if(!reduceMotion){
+      var colors = ["#b08d3e","#a63a2a","#d9bd7a","#2b2620","#e8b4a0"];
+      for(var i=0;i<28;i++){
+        var c = document.createElement("div");
+        c.className="confetti";
+        c.style.left = (Math.random()*100)+"vw";
+        c.style.background = colors[i%colors.length];
+        c.style.animationDelay = (Math.random()*0.4)+"s";
+        document.body.appendChild(c);
+        (function(el){ setTimeout(function(){ el.remove(); }, 3400); })(c);
+      }
+    }
+  });
+});
+})();
+</script>
+</body>
+</html>

@@ -129,8 +129,8 @@ input[type=range]{width:100%; accent-color:var(--gold-deep); height:36px}
 
 /* 簡報輪播 ⑤ */
 .deck{background:#2b2620; border-radius:20px; padding:28px; color:#f3ead7}
-.deck .slide-img{border-radius:12px; overflow:hidden; position:relative; background:#000}
-.deck .slide-img img{width:100%}
+.deck .slide-img{border-radius:12px; overflow:hidden; position:relative; background:#000; aspect-ratio:1200/670}
+.deck .slide-img img{width:100%; height:100%; object-fit:contain}
 .laser{position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:radial-gradient(circle,rgba(255,80,60,.95) 0 30%,rgba(255,80,60,.25) 60%,transparent 70%); pointer-events:none; display:none; z-index:5}
 .deck h3{font-size:28px; color:#f3ead7; margin:20px 0 6px}
 .deck p{color:#e8dcc0; font-size:22px}
@@ -143,19 +143,23 @@ input[type=range]{width:100%; accent-color:var(--gold-deep); height:36px}
 .thumbs img{width:100%; display:block}
 @media(max-width:900px){.thumbs{grid-template-columns:repeat(5,1fr)}}
 
-/* 對比滑桿（兩面板疊在同一格，上層 clip-path 裁切；下層文字起點跟著把手走，任何比例標題都看得見） */
-.compare-slider{--x:50%; position:relative; display:grid; border-radius:18px; overflow:hidden; border:1px solid var(--line); user-select:none; touch-action:none}
-.compare-slider .pane{grid-area:1/1; padding:34px 28px; min-height:260px; min-width:0}
-.compare-slider .pane-after{background:#efe4c8; color:var(--ink); padding-left:calc(28px + var(--x))}
-.compare-slider .pane-before{background:#2b2620; color:#f3ead7; clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+/* 對比滑桿（左右並排 flex：左面板寬度由滑桿值 X% 控制，右面板佔滿剩餘寬度；文字各自在面板內自然換行，任何比例都不從中切斷） */
+.compare-slider{--x:50%; position:relative; display:flex; border-radius:18px; overflow:hidden; border:1px solid var(--line); user-select:none; touch-action:none; align-items:stretch}
+.compare-slider .pane{padding:34px 28px; min-height:260px; min-width:0; overflow:hidden}
+.compare-slider .pane-after{background:#efe4c8; color:var(--ink); flex:1 1 auto; padding-left:60px}
+.compare-slider .pane-before{background:#2b2620; color:#f3ead7; flex:0 0 var(--x); padding-right:60px}
 .compare-slider .pane-before h3{color:#f3ead7}
 .compare-slider .pane-before p{color:#e8dcc0}
-.compare-slider .pane-inner{width:100%}
+.compare-slider .pane-inner{width:100%; min-width:300px}
 .compare-slider h3{font-size:28px}
-.compare-slider .handle{position:absolute; top:0; bottom:0; width:4px; background:var(--gold-light); left:var(--x); z-index:3; cursor:ew-resize}
+.compare-slider .handle{position:absolute; top:0; bottom:0; width:4px; background:var(--gold-light); left:var(--x); margin-left:-2px; z-index:3; cursor:ew-resize}
 .compare-slider .handle::before{content:""; position:absolute; top:0; bottom:0; left:-14px; width:32px}
-/* 把手標籤獨立一層，左右兩端用 clamp 夾住，0%／100% 時不被容器切掉一半 */
-.compare-slider .handle-pill{position:absolute; top:50%; left:clamp(64px, var(--x), calc(100% - 64px)); transform:translate(-50%,-50%); background:var(--gold-deep); color:#fffdf7; font-size:20px; padding:8px 14px; border-radius:999px; white-space:nowrap; z-index:4; pointer-events:none}
+/* 把手標籤獨立一層，左右兩端用 clamp 夾住，0%／100% 時不被容器切掉一半；滑到兩端時隱藏，避免壓到另一側文字 */
+.compare-slider .handle-pill{position:absolute; top:50%; left:clamp(64px, var(--x), calc(100% - 64px)); transform:translate(-50%,-50%); background:var(--gold-deep); color:#fffdf7; font-size:18px; padding:6px 10px; border-radius:999px; white-space:nowrap; z-index:4; pointer-events:none}
+.compare-slider.at-edge .handle-pill{opacity:0}
+/* 滑到兩端時，被壓到零寬的面板直接不參與排版，高度由另一側決定 */
+.compare-slider.at-start .pane-before{display:none}
+.compare-slider.at-end .pane-after{display:none}
 
 /* 深色金句區（白底卡片字色明確指定，防白字白底） */
 .dark-zone{background:#2b2620; color:#f3ead7}
@@ -406,18 +410,18 @@ footer a:hover{color:#fff}
       <h3>衣服與身材：拖曳對比</h3>
       <p>向右拖，穿上名牌塑身衣；向左拖，看見真實的自己。</p>
       <div class="compare-slider" id="clothesSlider">
-        <div class="pane pane-after">
-          <div class="pane-inner">
-            <h3>右邊：真實的體脂率與細胞頻率</h3>
-            <p>衣服脫下來，體脂率一分都沒少。原名長期互動帶來的底層性格、優點與缺點，原封不動都在。</p>
-            <p><b>老師名言：「外衣可換，骨肉未變。」</b></p>
-          </div>
-        </div>
         <div class="pane pane-before" id="clothesBefore">
           <div class="pane-inner">
             <h3>左邊：穿上名牌塑身衣（表面改名）</h3>
             <p>看起來瘦了、好聽了，證件上的名字也換了。但內在的體脂率，根本沒有改變。</p>
             <p>剛改名覺得順利，過一陣子又在同樣的地方跌倒——因為改的只是外衣。</p>
+          </div>
+        </div>
+        <div class="pane pane-after">
+          <div class="pane-inner">
+            <h3>右邊：真實的體脂率與細胞頻率</h3>
+            <p>衣服脫下來，體脂率一分都沒少。原名長期互動帶來的底層性格、優點與缺點，原封不動都在。</p>
+            <p><b>老師名言：「外衣可換，骨肉未變。」</b></p>
           </div>
         </div>
         <div class="handle" id="clothesHandle"></div>
@@ -883,12 +887,15 @@ slideBox.addEventListener("mousemove", function(e){
 });
 slideBox.addEventListener("mouseleave", function(){ laser.style.display = "none"; });
 
-/* 衣服與身材對比滑桿（grid 疊層＋clip-path＋pointer 拖曳；把手／滑桿區拖動即時同步） */
+/* 衣服與身材對比滑桿（左右並排 flex：左面板 flex-basis＝X%，右面板佔滿剩餘寬度；把手／滑桿區拖動即時同步） */
 var cSlider = document.getElementById("clothesSlider");
 var cRange = document.getElementById("clothesRange");
 function setClothes(v){
   v = Math.max(0, Math.min(100, Math.round(v)));
   cSlider.style.setProperty("--x", v+"%");
+  cSlider.classList.toggle("at-start", v<=0);
+  cSlider.classList.toggle("at-end", v>=100);
+  cSlider.classList.toggle("at-edge", v<=0 || v>=100);
   if(+cRange.value !== v) cRange.value = v;
 }
 function clothesFromEvent(e){
